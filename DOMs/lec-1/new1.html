@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Keyboard Controller</title>
+</head>
+<body>
+
+    <input type="text" id="input" placeholder="Type something...">
+
+    <button id="clear">Clear</button>
+    <button id="show">Show Text</button>
+    <p id="down">Key Down</p>
+    <p id="up">Key Up</p>
+    <p id="press">Key Press</p>
+
+    <script>
+
+        let input = document.getElementById("input");
+        let output = document.getElementById("output");
+
+        input.addEventListener("keydown", function(e) {
+             if(e.key=="a"){
+                console.log("in function")
+                let a=Math.floor(Math.random()*256)
+                let b=Math.floor(Math.random()*256)
+                let c=Math.floor(Math.random()*256)
+                // let color = "#" + Math.floor(Math.random() * 16777215).toString(16);
+                // document.body.style.backgroundColor = color;
+                document.body.style.backgroundColor=`rgb(${a},${b},${c})`
+
+            }
+            document.getElementById("down").innerText = "Key Down: " + e.key;
+        });
+
+        input.addEventListener("keyup", function(e) {
+            document.getElementById("up").innerText = "Key Up: " + e.key;
+        });
+
+        input.addEventListener("keypress", function(e) {
+            document.getElementById("press").innerText = "Key Press: " + e.key;
+        });
+
+        document.getElementById("show").addEventListener("click", function() {
+            output.innerText = input.value;
+        });
+
+        document.getElementById("clear").addEventListener("click", function() {
+            input.value = "";
+            output.innerText = "Your text will appear here";
+        });
+
+    </script>
+
+</body>
+</html>

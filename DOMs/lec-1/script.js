@@ -34,5 +34,4 @@
                 document.body.style.backgroundColor = "blue";
                 count = 0;
             }
-
         });
