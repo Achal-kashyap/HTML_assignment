@@ -1,52 +1,49 @@
+
 <!DOCTYPE html>
 <html>
-<head>
-    <title>Counter</title>
-    <style>
-        body {
-            text-align: center;
-            margin-top: 100px;  
-        }
-        h1 {
-            font-size: 50px;
-        }
-        button {
-            padding: 12px 25px;
-            font-size: 20px;
-            margin: 5px;
-            cursor: pointer;
-        }
-    </style>
-</head>
 <body>
-    <h1 id="count">0</h1>
-    <button id="inc">+</button>
-    <button id="dec">-</button>
-    <button id="reset">Reset</button>
-    <script>
-        let count = 0;
-        let number = document.getElementById("count");
-        let inc = document.getElementById("inc");
-        let dec = document.getElementById("dec");
-        inc.addEventListener("click", function() {
-            count++;
-            number.textContent = count;
-        });
 
-        dec.addEventListener("click", function() {
-        if (count > 0) {
-            count--;
-            number.innerText = count;
-            }
-        else {
-            alert("Counter cannot go below 0!");
-            }
-        });
-        let reset = document.getElementById("reset");
-        reset.addEventListener("click", function() {
-            count = 0;
-            number.textContent = count;
-        });
+    <button id="b1">AppendChild</button>
+    <button id="b2">Append</button>
+    <button id="b3">Prepend</button>
+    <button id="b4">InsertBefore</button>
+    <button id="b5">ReplaceWith</button>
+
+    <div id="box">
+        <p id="one">One</p>
+        <p id="two">Two</p>
+    </div>
+
+    <script>
+        document.getElementById("b1").onclick = function() {
+            let p = document.createElement("p");
+            p.innerText = "appendchild";
+            document.getElementById("box").appendChild(p);
+        };
+
+        document.getElementById("b2").onclick = function() {
+            document.getElementById("box").append("append");
+        };
+
+        document.getElementById("b3").onclick = function() {
+            let p = document.createElement("p");
+            p.innerText = "prepend";
+            document.getElementById("box").prepend(p);
+        };
+        
+        document.getElementById("b4").onclick = function() {
+            let p = document.createElement("p");
+            p.innerText = "Before Two";
+            document.getElementById("box").insertBefore(p, document.getElementById("two"));
+        };
+        
+        document.getElementById("b5").onclick = function() {
+            let p = document.createElement("p");
+            p.innerText = "Replaced";
+            document.getElementById("two").replaceWith(p);
+        };
+    
     </script>
+
 </body>
 </html>
