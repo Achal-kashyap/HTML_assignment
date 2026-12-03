@@ -1,48 +1,62 @@
 
 <!DOCTYPE html>
 <html>
+    <head>
+        <style>
+            .para{
+                font-size: larger;
+            }
+        </style>
+    </head>
 <body>
-
     <button id="b1">AppendChild</button>
     <button id="b2">Append</button>
     <button id="b3">Prepend</button>
     <button id="b4">InsertBefore</button>
     <button id="b5">ReplaceWith</button>
-
     <div id="box">
         <p id="one">One</p>
         <p id="two">Two</p>
     </div>
-
+    <div id="cont">
+        <p id="head">sdfg</p>
+    </div>
     <script>
         document.getElementById("b1").onclick = function() {
             let p = document.createElement("p");
             p.innerText = "appendchild";
             document.getElementById("box").appendChild(p);
         };
-
         document.getElementById("b2").onclick = function() {
             document.getElementById("box").append("append");
         };
-
         document.getElementById("b3").onclick = function() {
             let p = document.createElement("p");
             p.innerText = "prepend";
             document.getElementById("box").prepend(p);
         };
-        
         document.getElementById("b4").onclick = function() {
             let p = document.createElement("p");
             p.innerText = "Before Two";
             document.getElementById("box").insertBefore(p, document.getElementById("two"));
         };
-        
         document.getElementById("b5").onclick = function() {
             let p = document.createElement("p");
             p.innerText = "Replaced";
             document.getElementById("two").replaceWith(p);
         };
-    
+        let a=document.getElementById("cont")
+        let para= document.createElement("p")
+        para.textContent="asdfghjkl;'"
+        let head=document.getElementById("head")
+        head.replaceWith(para)
+        para.classList.add("para")
+        para.classList.remove("para")
+
+        para.addEventListener("click",function(){
+            para.classList.toggle("para")
+        })
+        
     </script>
 
 </body>
