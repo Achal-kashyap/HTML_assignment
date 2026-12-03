@@ -1,11 +1,10 @@
-
 let board = document.getElementById("board");
 let result = document.getElementById("result");
 let player = "X";
 let gameOver = false;
 
-for (let i = 0; i < 9; i++) {
-    let box = document.createElement("button");
+for (let i=0; i<9; i++) {
+    let box =document.createElement("button");
     board.appendChild(box);
     box.addEventListener("click", function() {
         if (box.innerHTML == "" && gameOver == false) {
@@ -23,29 +22,26 @@ for (let i = 0; i < 9; i++) {
                 {
                 result.innerHTML = "Player " + player + " Wins!";
                 gameOver = true;
-
             }
-
-            else if (
+            else if(
                 b[0].innerHTML!="" &&
-                 b[1].innerHTML!="" &&
+                b[1].innerHTML!="" &&
                 b[2].innerHTML!= "" &&
                 b[3].innerHTML!= "" &&
                 b[4].innerHTML!= "" &&
                 b[5].innerHTML!= "" &&
                 b[6].innerHTML!= "" &&
                 b[7].innerHTML!= "" &&
-                b[8].innerHTML!= ""
-            ) {
+                b[8].innerHTML!= "" ){
                 result.innerHTML = "Match Draw!";
                 gameOver = true;
             }
             else {
-                if (player == "X") {
+                if(player == "X"){
                     player = "O";
                 }
-                else {
-                    player = "x";
+                else{
+                    player = "X";
                 }
                 result.innerHTML = "Player " + player + " Turn";
             }
@@ -59,5 +55,5 @@ document.getElementById("reset").addEventListener("click", function() {
     }
     player = "X";
     gameOver = false;
-    result.innerHTML = "Player x Turn";
+    result.innerHTML = "Player X Turn";
 });
