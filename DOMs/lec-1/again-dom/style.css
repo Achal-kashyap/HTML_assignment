@@ -1,0 +1,28 @@
+
+body {
+    text-align: center;
+    font-family: Arial;
+    background-color: #f2f2f2;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 80px);
+    gap: 5px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.board button {
+    height: 80px;
+    font-size: 30px;
+    cursor: pointer;
+    background-color: rgb(251, 140, 140);
+    border: 2px solid rgb(255, 3, 3);
+}
+
+#reset {
+    margin-top: 20px;
+    padding: 10px 25px;
+    cursor: pointer;
+}

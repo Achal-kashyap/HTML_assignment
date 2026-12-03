@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="heading">welcome to CSS class</h1>
+    <button id="btn">Change Text</button>
+    <button id="btn1">change color</button>
+    <script>
+        let btn = document.getElementById("btn")
+        let heading = document.getElementById("heading")
+        let btn1=document.getElementById("btn1")
+        btn.addEventListener("click", function(){
+            heading.innerText = "welcome to DOM class"
+        })
+        btn1.addEventListener("click",function(){
+            heading.style.color="red";
+            document.body.style.backgroundColor="blue"
+        })
+    </script>
+</body>
+</html>
