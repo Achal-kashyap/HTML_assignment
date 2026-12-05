@@ -10,28 +10,28 @@ for (let i=0; i<9; i++) {
         if (box.innerHTML == "" && gameOver == false) {
             box.innerHTML =player;
             let b = board.children;
-            if (
-                (b[0].innerHTML == player && b[1].innerHTML == player && b[2].innerHTML == player) ||
-                (b[3].innerHTML == player && b[4].innerHTML == player && b[5].innerHTML == player) ||
-                (b[6].innerHTML == player && b[7].innerHTML == player && b[8].innerHTML == player) ||
-                (b[0].innerHTML == player && b[3].innerHTML == player && b[6].innerHTML == player) ||
-                (b[1].innerHTML == player && b[4].innerHTML == player && b[7].innerHTML == player) ||
-                (b[2].innerHTML == player && b[5].innerHTML == player && b[8].innerHTML == player) ||
-                (b[0].innerHTML == player && b[4].innerHTML == player && b[8].innerHTML == player) ||
-                (b[2].innerHTML == player && b[4].innerHTML == player && b[6].innerHTML == player))
+            if ((b[0].innerHTML== player && b[1].innerHTML == player && b[2].innerHTML == player) ||
+                (b[3].innerHTML==player && b[4].innerHTML == player && b[5].innerHTML == player) ||
+                (b[6].innerHTML==player && b[7].innerHTML == player && b[8].innerHTML == player) ||
+                (b[0].innerHTML==player && b[3].innerHTML == player && b[6].innerHTML == player) ||
+                (b[1].innerHTML==player && b[4].innerHTML == player && b[7].innerHTML == player) ||
+                (b[2].innerHTML==player && b[5].innerHTML == player && b[8].innerHTML == player) ||
+                (b[0].innerHTML==player && b[4].innerHTML == player && b[8].innerHTML == player) ||
+                (b[2].innerHTML==player && b[4].innerHTML == player && b[6].innerHTML == player))
                 {
-                result.innerHTML = "Player " + player + " Wins!";
+                result.innerHTML = "Player "+ player +" Wins!";
+                result.style.fontSize="50px"
                 gameOver = true;
             }
             else if(
-                b[0].innerHTML!="" &&
-                b[1].innerHTML!="" &&
-                b[2].innerHTML!= "" &&
-                b[3].innerHTML!= "" &&
-                b[4].innerHTML!= "" &&
-                b[5].innerHTML!= "" &&
-                b[6].innerHTML!= "" &&
-                b[7].innerHTML!= "" &&
+                b[0].innerHTML!=""&&
+                b[1].innerHTML!=""&&
+                b[2].innerHTML!=""&&
+                b[3].innerHTML!= ""&&
+                b[4].innerHTML!= ""&&
+                b[5].innerHTML!= ""&&
+                b[6].innerHTML!= ""&&
+                b[7].innerHTML!= ""&&
                 b[8].innerHTML!= "" ){
                 result.innerHTML = "Match Draw!";
                 gameOver = true;
